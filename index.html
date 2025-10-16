@@ -19,6 +19,7 @@
             min-height: 100vh;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             transition: background 0.3s ease;
+            padding: 20px;
         }
 
         body.dark {
@@ -28,10 +29,10 @@
         .container {
             background: rgba(255, 255, 255, 0.95);
             border-radius: 24px;
-            padding: 40px;
+            padding: clamp(20px, 5vw, 40px);
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
             max-width: 500px;
-            width: 90%;
+            width: 100%;
             transition: all 0.3s ease;
         }
 
@@ -44,11 +45,11 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 30px;
+            margin-bottom: clamp(20px, 4vw, 30px);
         }
 
         h1 {
-            font-size: 28px;
+            font-size: clamp(20px, 5vw, 28px);
             font-weight: 600;
             color: #667eea;
         }
@@ -60,7 +61,7 @@
         .theme-toggle {
             background: none;
             border: none;
-            font-size: 24px;
+            font-size: clamp(20px, 4vw, 24px);
             cursor: pointer;
             padding: 8px;
             border-radius: 8px;
@@ -77,12 +78,14 @@
 
         .timer-display {
             position: relative;
-            width: 280px;
-            height: 280px;
-            margin: 30px auto;
+            width: min(280px, 80vw);
+            height: min(280px, 80vw);
+            margin: clamp(20px, 4vw, 30px) auto;
         }
 
         .progress-ring {
+            width: 100%;
+            height: 100%;
             transform: rotate(-90deg);
         }
 
@@ -114,13 +117,15 @@
             left: 50%;
             transform: translate(-50%, -50%);
             text-align: center;
+            width: 90%;
         }
 
         .main-time {
-            font-size: 48px;
+            font-size: clamp(32px, 8vw, 48px);
             font-weight: 700;
             color: #333;
             margin-bottom: 8px;
+            word-break: break-all;
         }
 
         body.dark .main-time {
@@ -128,7 +133,7 @@
         }
 
         .next-tick {
-            font-size: 14px;
+            font-size: clamp(12px, 3vw, 14px);
             color: #666;
             font-weight: 500;
         }
@@ -139,8 +144,8 @@
 
         .settings {
             display: grid;
-            gap: 20px;
-            margin-bottom: 30px;
+            gap: clamp(15px, 3vw, 20px);
+            margin-bottom: clamp(20px, 4vw, 30px);
         }
 
         .setting-group {
@@ -150,7 +155,7 @@
         }
 
         label {
-            font-size: 14px;
+            font-size: clamp(13px, 3vw, 14px);
             font-weight: 600;
             color: #555;
         }
@@ -161,15 +166,21 @@
 
         .input-row {
             display: flex;
-            gap: 10px;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .input-wrapper {
+            flex: 1;
+            min-width: 80px;
         }
 
         input[type="number"] {
-            flex: 1;
-            padding: 12px;
+            width: 100%;
+            padding: clamp(10px, 2vw, 12px);
             border: 2px solid #e0e0e0;
             border-radius: 12px;
-            font-size: 16px;
+            font-size: clamp(14px, 3vw, 16px);
             transition: border 0.2s;
             background: white;
             color: #333;
@@ -190,26 +201,30 @@
             display: flex;
             align-items: center;
             gap: 10px;
+            flex-wrap: wrap;
         }
 
         input[type="checkbox"] {
             width: 20px;
             height: 20px;
             cursor: pointer;
+            flex-shrink: 0;
         }
 
         .controls {
             display: flex;
-            gap: 12px;
-            margin-top: 30px;
+            gap: clamp(8px, 2vw, 12px);
+            margin-top: clamp(20px, 4vw, 30px);
+            flex-wrap: wrap;
         }
 
         button {
             flex: 1;
-            padding: 16px;
+            min-width: 100px;
+            padding: clamp(12px, 3vw, 16px);
             border: none;
             border-radius: 12px;
-            font-size: 16px;
+            font-size: clamp(14px, 3vw, 16px);
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s;
@@ -222,7 +237,7 @@
             color: white;
         }
 
-        .btn-start:hover {
+        .btn-start:hover:not(:disabled) {
             background: #5568d3;
             transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
@@ -233,7 +248,7 @@
             color: white;
         }
 
-        .btn-pause:hover {
+        .btn-pause:hover:not(:disabled) {
             background: #d97706;
             transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
@@ -244,7 +259,7 @@
             color: white;
         }
 
-        .btn-reset:hover {
+        .btn-reset:hover:not(:disabled) {
             background: #dc2626;
             transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
@@ -287,6 +302,7 @@
             align-items: center;
             z-index: 1000;
             animation: fadeIn 0.3s;
+            padding: 20px;
         }
 
         .modal.active {
@@ -300,10 +316,12 @@
 
         .modal-content {
             background: white;
-            padding: 40px;
+            padding: clamp(30px, 6vw, 40px);
             border-radius: 24px;
             text-align: center;
             animation: scaleIn 0.3s;
+            max-width: 400px;
+            width: 100%;
         }
 
         body.dark .modal-content {
@@ -316,7 +334,7 @@
         }
 
         .modal-content h2 {
-            font-size: 32px;
+            font-size: clamp(24px, 6vw, 32px);
             margin-bottom: 20px;
             color: #667eea;
         }
@@ -326,7 +344,7 @@
         }
 
         .modal-content p {
-            font-size: 18px;
+            font-size: clamp(16px, 4vw, 18px);
             margin-bottom: 30px;
             color: #666;
         }
@@ -338,10 +356,10 @@
         .modal-content button {
             background: #667eea;
             color: white;
-            padding: 14px 32px;
+            padding: clamp(12px, 3vw, 14px) clamp(24px, 6vw, 32px);
             border-radius: 12px;
             border: none;
-            font-size: 16px;
+            font-size: clamp(14px, 3vw, 16px);
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s;
@@ -352,22 +370,38 @@
             transform: translateY(-2px);
         }
 
+        .tick-count-display {
+            font-size: clamp(11px, 2.5vw, 13px);
+            color: #888;
+            margin-top: 4px;
+        }
+
+        body.dark .tick-count-display {
+            color: #999;
+        }
+
         @media (max-width: 480px) {
+            .controls {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+                min-width: unset;
+            }
+
+            .input-row {
+                gap: 6px;
+            }
+        }
+
+        @media (max-width: 350px) {
+            body {
+                padding: 10px;
+            }
+
             .container {
-                padding: 30px 20px;
-            }
-
-            .timer-display {
-                width: 240px;
-                height: 240px;
-            }
-
-            .main-time {
-                font-size: 40px;
-            }
-
-            h1 {
-                font-size: 24px;
+                border-radius: 16px;
             }
         }
     </style>
@@ -380,13 +414,14 @@
         </div>
 
         <div class="timer-display">
-            <svg class="progress-ring" width="280" height="280">
+            <svg class="progress-ring" viewBox="0 0 280 280" preserveAspectRatio="xMidYMid meet">
                 <circle class="progress-ring-bg" cx="140" cy="140" r="130" />
                 <circle class="progress-ring-circle" cx="140" cy="140" r="130" id="progressCircle" />
             </svg>
             <div class="time-text" id="timeText">
                 <div class="main-time" id="mainTime">00:00</div>
                 <div class="next-tick" id="nextTick">Next tick in --:--</div>
+                <div class="tick-count-display" id="tickCount"></div>
             </div>
         </div>
 
@@ -394,17 +429,36 @@
             <div class="setting-group">
                 <label for="totalMinutes">Total Duration</label>
                 <div class="input-row">
-                    <input type="number" id="totalHours" placeholder="Hours" min="0" max="23" value="0" aria-label="Hours">
-                    <input type="number" id="totalMinutes" placeholder="Minutes" min="0" max="59" value="30" aria-label="Minutes">
-                    <input type="number" id="totalSeconds" placeholder="Seconds" min="0" max="59" value="0" aria-label="Seconds">
+                    <div class="input-wrapper">
+                        <input type="number" id="totalHours" placeholder="Hours" min="0" max="23" value="0" aria-label="Hours">
+                    </div>
+                    <div class="input-wrapper">
+                        <input type="number" id="totalMinutes" placeholder="Minutes" min="0" max="59" value="2" aria-label="Minutes">
+                    </div>
+                    <div class="input-wrapper">
+                        <input type="number" id="totalSeconds" placeholder="Seconds" min="0" max="59" value="0" aria-label="Seconds">
+                    </div>
                 </div>
             </div>
 
             <div class="setting-group">
                 <label for="tickMinutes">Tick Interval</label>
                 <div class="input-row">
-                    <input type="number" id="tickMinutes" placeholder="Minutes" min="0" max="59" value="1" aria-label="Tick minutes">
-                    <input type="number" id="tickSeconds" placeholder="Seconds" min="0" max="59" value="0" aria-label="Tick seconds">
+                    <div class="input-wrapper">
+                        <input type="number" id="tickMinutes" placeholder="Minutes" min="0" max="59" value="0" aria-label="Tick minutes">
+                    </div>
+                    <div class="input-wrapper">
+                        <input type="number" id="tickSeconds" placeholder="Seconds" min="1" max="59" value="30" aria-label="Tick seconds">
+                    </div>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <label for="maxTicks">Maximum Number of Ticks</label>
+                <div class="input-row">
+                    <div class="input-wrapper">
+                        <input type="number" id="maxTicks" placeholder="Max ticks (0 = unlimited)" min="0" max="999" value="2" aria-label="Maximum ticks">
+                    </div>
                 </div>
             </div>
 
@@ -441,6 +495,8 @@
             paused: false,
             totalDuration: 0,
             tickInterval: 0,
+            maxTicks: 0,
+            tickCount: 0,
             remainingTime: 0,
             nextTickTime: 0,
             startTime: 0,
@@ -477,8 +533,14 @@
         }
 
         function vibrate() {
-            if (document.getElementById('enableVibration').checked && 'vibrate' in navigator) {
-                navigator.vibrate(200);
+            if (document.getElementById('enableVibration').checked) {
+                if ('vibrate' in navigator) {
+                    navigator.vibrate(200);
+                }
+                // Try Vibration API
+                if (window.navigator && window.navigator.vibrate) {
+                    window.navigator.vibrate(200);
+                }
             }
         }
 
@@ -501,15 +563,29 @@
         }
 
         function triggerTick() {
+            timerState.tickCount++;
+            updateTickCountDisplay();
             vibrate();
             playSound();
             showTickFeedback();
+        }
+
+        function updateTickCountDisplay() {
+            const tickCountEl = document.getElementById('tickCount');
+            if (timerState.maxTicks > 0) {
+                tickCountEl.textContent = `Ticks: ${timerState.tickCount} / ${timerState.maxTicks}`;
+            } else {
+                tickCountEl.textContent = `Ticks: ${timerState.tickCount}`;
+            }
         }
 
         function showCompletionModal() {
             document.getElementById('completionModal').classList.add('active');
             if ('vibrate' in navigator) {
                 navigator.vibrate([200, 100, 200, 100, 200]);
+            }
+            if (window.navigator && window.navigator.vibrate) {
+                window.navigator.vibrate([200, 100, 200, 100, 200]);
             }
             playSound();
         }
@@ -530,13 +606,25 @@
             const elapsedSinceLastTick = Math.floor(elapsed / 1000) % timerState.tickInterval;
             const timeUntilNextTick = timerState.tickInterval - elapsedSinceLastTick;
             
-            if (timerState.tickInterval > 0 && timerState.remainingTime > 0) {
+            // Check if we should show next tick info
+            const shouldShowNextTick = timerState.tickInterval > 0 && 
+                                       timerState.remainingTime > 0 &&
+                                       (timerState.maxTicks === 0 || timerState.tickCount < timerState.maxTicks);
+            
+            if (shouldShowNextTick) {
                 document.getElementById('nextTick').textContent = `Next tick in ${formatTime(Math.min(timeUntilNextTick, timerState.remainingTime))}`;
+            } else if (timerState.maxTicks > 0 && timerState.tickCount >= timerState.maxTicks) {
+                document.getElementById('nextTick').textContent = 'Max ticks reached';
             } else {
                 document.getElementById('nextTick').textContent = '';
             }
 
-            if (timerState.nextTickTime <= now && timerState.remainingTime > 0) {
+            // Check if we should trigger a tick
+            const shouldTick = timerState.nextTickTime <= now && 
+                              timerState.remainingTime > 0 &&
+                              (timerState.maxTicks === 0 || timerState.tickCount < timerState.maxTicks);
+
+            if (shouldTick) {
                 triggerTick();
                 timerState.nextTickTime = now + (timerState.tickInterval * 1000);
             }
@@ -553,9 +641,11 @@
             const seconds = parseInt(document.getElementById('totalSeconds').value) || 0;
             const tickMin = parseInt(document.getElementById('tickMinutes').value) || 0;
             const tickSec = parseInt(document.getElementById('tickSeconds').value) || 0;
+            const maxTicks = parseInt(document.getElementById('maxTicks').value) || 0;
 
             timerState.totalDuration = (hours * 3600) + (minutes * 60) + seconds;
             timerState.tickInterval = (tickMin * 60) + tickSec;
+            timerState.maxTicks = maxTicks;
 
             if (timerState.totalDuration <= 0) {
                 alert('Please set a valid duration');
@@ -571,6 +661,8 @@
                 timerState.startTime = Date.now();
                 timerState.remainingTime = timerState.totalDuration;
                 timerState.nextTickTime = Date.now() + (timerState.tickInterval * 1000);
+                timerState.tickCount = 0;
+                updateTickCountDisplay();
             }
 
             timerState.running = true;
@@ -608,9 +700,12 @@
             timerState.totalDuration = 0;
             timerState.tickInterval = 0;
             timerState.nextTickTime = 0;
+            timerState.tickCount = 0;
+            timerState.maxTicks = 0;
 
             document.getElementById('mainTime').textContent = '00:00';
             document.getElementById('nextTick').textContent = 'Next tick in --:--';
+            document.getElementById('tickCount').textContent = '';
             updateProgress(0, 1);
 
             document.getElementById('startBtn').disabled = false;
